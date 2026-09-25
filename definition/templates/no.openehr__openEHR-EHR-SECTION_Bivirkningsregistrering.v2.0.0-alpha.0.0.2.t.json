@@ -19,9 +19,9 @@
       "original_namespace" : "org.openehr",
       "original_publisher" : "openEHR Foundation",
       "custodian_namespace" : "org.openehr",
-      "MD5-CAM-1.0.1" : "bc8f0254b8f6077eb6f957a2701d02a5",
+      "MD5-CAM-1.0.1" : "9e26bbc06683088b4875c0eaf61c14df",
       "PARENT:MD5-CAM-1.0.1" : "9FC6BA2D63BE451F034CE25153F4E298",
-      "sem_ver" : "3.0.0",
+      "sem_ver" : "4.0.0",
       "build_uid" : ""
     },
     "details" : {
@@ -624,7 +624,7 @@
               "attributeTuples" : [ ]
             }, {
               "@type" : "C_COMPLEX_OBJECT",
-              "rmTypeName" : "EVENT",
+              "rmTypeName" : "POINT_EVENT",
               "occurrences" : "0..1",
               "nodeId" : "at0002.2",
               "attributes" : [ {
@@ -3406,26 +3406,22 @@
                                 "code" : "1",
                                 "value" : "Bivirkninger eller komplikasjoner- basline registrering",
                                 "translations" : {
-                                  "nb" : "Kontakt uten nye bivirkninger/komplikasjoner (evt. Ingen bivirkninger/komplikasjoner)"
-                                }
-                              }, {
-                                "terminologyId" : "no.onk.komplikasjoner_kreftbehandling",
-                                "code" : "3",
-                                "value" : "Kontakt med nye birkninger/komplikasjoner",
-                                "translations" : {
-                                  "nb" : "Kontakt med nye birkninger/komplikasjoner (evt. Nye bivirkninger/komplikasjoner)"
+                                  "nb" : "Ingen bivirkninger/komplikasjoner siden siste kontakt"
                                 }
                               }, {
                                 "terminologyId" : "no.onk.komplikasjoner_kreftbehandling",
                                 "code" : "2",
                                 "value" : "Kontakt uten nye bivirkninger/komplikasjoner",
                                 "translations" : {
-                                  "nb" : "Bivirkninger eller komplikasjoner- baseline registrering (evt. Baseline bivirkninger/komplikasjoner)"
+                                  "nb" : "Nye bivirkninger/komplikasjoner siden siste kontakt"
                                 }
                               }, {
                                 "terminologyId" : "no.onk.komplikasjoner_kreftbehandling",
-                                "code" : "4",
-                                "value" : "Ingen bivirkninger, men CTCAE registrering"
+                                "code" : "3",
+                                "value" : "Kontakt med nye birkninger/komplikasjoner",
+                                "translations" : {
+                                  "nb" : "Baseline registrering av bivirkninger/komplikasjoner"
+                                }
                               } ]
                             } ]
                           } ],
@@ -3498,7 +3494,7 @@
             "code" : "at0028.2",
             "text" : "Komplikasjoner/bivirkninger",
             "description" : "Baseline-registrering: Utføres før behandlingsstart for å dokumentere eksisterende symptomer eller bivirkninger.",
-            "comment" : "Designkommentar:\nHvis det svares \"ja\" her skal man registrere dette i Anamnesearketypen med point in time \"Basline\" behandling\" og som inneholder CTCAE \n\nHvis du sier Nei - så er det ingen bivirkninger. \nburde det i så fall være en 3 verdi i kodeverket som heter \"ingen bivirkning\" i tillegg til baseline og under behandling. "
+            "comment" : "Designkommentar:\n1\tKontakt uten nye bivirkninger/komplikasjoner (evt. Ingen bivirkninger/komplikasjoner)\n3\tKontakt med nye birkninger/komplikasjoner (evt. Nye bivirkninger/komplikasjoner)\n2\tBivirkninger eller komplikasjoner- baseline registrering (evt. Baseline bivirkninger/komplikasjoner)\n(4\tIngen bivirkninger, men CTCAE registrering) - tror ikke dette trengs. \n\nDet er noen ganger nødvendig å registrere CTCAE (CTCAE=0) uten at det er bivirkninger, noe som betyr at ved valg av Nei så må det også vises CTCA registrering (skal ikke være noe logikk her). \n"
           },
           "at0034.2" : {
             "@type" : "ARCHETYPE_TERM",
